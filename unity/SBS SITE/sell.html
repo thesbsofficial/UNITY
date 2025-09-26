@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sell to SBS</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- 🚀 ADMIN PANEL CSS INJECTION SYSTEM -->
+  <script>
+    // Check for admin-generated CSS on page load
+    function loadAdminCSS() {
+      const adminCSS = localStorage.getItem('SBS_ADMIN_CSS');
+      if (adminCSS) {
+        // Remove old admin styles
+        const oldStyle = document.getElementById('admin-injected-styles');
+        if (oldStyle) oldStyle.remove();
+        
+        // Apply new admin styles
+        const styleElement = document.createElement('style');
+        styleElement.id = 'admin-injected-styles';
+        styleElement.textContent = adminCSS;
+        document.head.appendChild(styleElement);
+        
+        console.log('🎮 Admin CSS applied to sell.html');
+      }
+    }
+    
+    // Listen for admin updates
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'SBS_ADMIN_TRIGGER') {
+        loadAdminCSS();
+      }
+    });
+    
+    // Listen for direct admin messages
+    window.addEventListener('message', function(e) {
+      if (e.data.type === 'ADMIN_CSS_UPDATE') {
+        const styleElement = document.createElement('style');
+        styleElement.id = 'admin-injected-styles';
+        styleElement.textContent = e.data.css;
+        document.head.appendChild(styleElement);
+      }
+    });
+    
+    // Load admin CSS when page loads
+    document.addEventListener('DOMContentLoaded', loadAdminCSS);
+  </script>
+</head>
+<body class="dark-theme">
+  <header class="sticky-header">
+    <a href="index.html" class="header-logo" style="margin:0 auto;display:flex;justify-content:center;align-items:center;">
+      <img src="images/logo.png" alt="SBS" width="40" height="40">
+    </a>
+  </header>
+  <main class="container" style="padding:6rem 1rem 0 1rem;max-width:900px;margin:0 auto;">
+    <div class="page-title">
+      <h1>Sell to SBS — Quick, Simple, Secure</h1>
+      <p><strong>Turn your clothes, shoes, jewellery, and tech into cash or crypto fast.</strong></p>
+      <p class="highlight">Ready to sell? ✅</p>
+    </div>
+    
+    <div class="content-section">
+      <h2>🎮 How it works (4 Levels to Complete)</h2>
+      
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>Level 1 — Snap & Send 📸</h3>
+          <ul>
+            <li>✅ Clear photos (front, back, close-ups)</li>
+            <li>🏷️ Brand • Size • Condition • Extras (box/tags/receipt)</li>
+            <li>💻 Tech: model • storage • year • battery/condition</li>
+            <li><strong>📱 DM:</strong> @thesbsofficial (IG) or @thesbs2.0 (SC)</li>
+          </ul>
+          <p class="tip">💡 Tip: Honest pics (show small flaws) = faster, better offers.</p>
+        </div>
+        
+        <div class="info-card">
+          <h3>Level 2 — Offer Unlocked 💶</h3>
+          <ul>
+            <li>⚡ Same-day quotes (many within hours)</li>
+            <li>⚖️ Based on demand, condition & authenticity</li>
+          </ul>
+          <p class="highlight">🎯 Cha-ching! Your offer is ready — lock it in to move forward.</p>
+        </div>
+        
+        <div class="info-card">
+          <h3>Level 3 — Handoff 📦</h3>
+          <ul>
+            <li>🚗 <strong>Dublin:</strong> free collection or drop-off in <strong>Swords (Boroimhe)</strong></li>
+            <li>📮 <strong>Nationwide:</strong> send via <strong>An Post tracked</strong></li>
+          </ul>
+          <p class="tip">💡 Always keep your tracking receipt — it protects your sale.</p>
+        </div>
+        
+        <div class="info-card">
+          <h3>Level 4 — Get Paid Fast 💚</h3>
+          <ul>
+            <li>💰 <strong>Options:</strong> Cash (Dublin only) • Revolut • Bank transfer • Crypto</li>
+          </ul>
+          <p class="highlight">🎉 Payment sent = Level Complete. You win.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-section">
+      <h2>✅ We Buy</h2>
+      <div class="card-grid small">
+        <div class="info-card">
+          <h3>👔 Streetwear</h3>
+          <ul>
+            <li>Tracksuits & jackets only (no tees or loose items)</li>
+            <li><strong>Top brands:</strong> The North Face, Monterrain, Yelir, Montirex, Berghaus, Nike Tech Fleece, Hugo Boss</li>
+            <li>Other premium streetwear if full sets or jackets</li>
+          </ul>
+        </div>
+        
+        <div class="info-card">
+          <h3>👟 Shoes</h3>
+          <ul>
+            <li>Men's trainers UK 6–12 (half sizes included)</li>
+            <li><strong>Brands:</strong> Nike, Adidas, New Balance, Asics</li>
+          </ul>
+        </div>
+        
+        <div class="info-card">
+          <h3>💻 Tech</h3>
+          <ul>
+            <li>Smartphones (2020 and newer)</li>
+            <li>Consoles (PlayStation, Xbox, Nintendo)</li>
+            <li>Accessories (headsets, controllers)</li>
+            <li>Sim racing gear & PC parts (GPUs, SSDs, monitors)</li>
+            <li>TVs & high-demand electronics</li>
+          </ul>
+        </div>
+        
+        <div class="info-card">
+          <h3>💎 Jewellery & Watches</h3>
+          <ul>
+            <li>Gold & silver jewellery</li>
+            <li>Luxury watches (Rolex + similar tier)</li>
+            <li><strong>Authentication required before purchase</strong></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="content-section" style="background: rgba(139, 0, 0, 0.2); border: 1px solid rgba(255, 99, 99, 0.3); margin-top: 2rem;">
+        <h2 style="color: #ff6b6b; text-align: center;">❌ Not Accepted</h2>
+        <div class="info-card" style="background: rgba(255, 99, 99, 0.1); border-left: 4px solid #ff6b6b;">
+          <ul>
+            <li>T-shirts or loose clothing items</li>
+            <li>Fast-fashion brands (Zara, H&M, etc.)</li>
+            <li>Fake or replica items</li>
+            <li>Broken or heavily damaged tech</li>
+            <li>Low-value jewellery or non-authentic watches</li>
+          </ul>
+        </div>
+        <p class="warning-text" style="color: #ffcc02; margin-top: 1rem;">⚠️ Only authentic, good-condition items are considered.</p>
+      </div>
+    </div>
+
+    <div class="two-column-grid">
+      <div class="content-section small">
+        <h2>⚠️ Key Terms</h2>
+        <ul style="line-height:1.7;font-family:var(--font-primary);">
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">✅ All sales are final once paid</li>
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">⚖️ Prices may change if item isn't as described</li>
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">🔒 Jewellery/watches verified at a jeweller's or agreed store before payment</li>
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">🚫 No "cash at the door" for high-value items — safe, pre-agreed locations only</li>
+        </ul>
+      </div>
+      
+      <div class="content-section small">
+        <h2>🤝 Fast Replies, Real People</h2>
+        <ul style="line-height:1.7;font-family:var(--font-primary);">
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">Average reply time: <strong>~30 mins</strong> (daytime, via IG)</li>
+          <li style="margin:0.75rem 0;font-size:clamp(0.9rem,2.5vw,1rem);">Meta Verified • Dublin-based • Community built</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-section" style="text-align:center;">
+      <h2>📱 Quick Contact</h2>
+      <div class="card-grid compact">
+        <div class="contact-card">
+          <strong>📸 Instagram</strong>
+          <a href="https://instagram.com/thesbsofficial" target="_blank" rel="noopener">thesbsofficial</a>
+        </div>
+        <div class="contact-card">
+          <strong>👻 Snapchat</strong>
+          <a href="https://www.snapchat.com/@thesbs2.0?invite_id=UuaV3tmv&locale=en_IE&share_id=Pu6z_I9dQw62zoyZSOlMDg&sid=6bfda1cf1d754cc88499d0b2e3dafc4b" target="_blank" rel="noopener">thesbs2.0</a>
+        </div>
+        <div class="contact-card">
+          <strong>🔗 All Links</strong>
+          <a href="https://linktr.ee/thesbsofficial" target="_blank" rel="noopener">SBS Official</a>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;margin:3rem 1rem;padding-bottom:100px;">
+      <a href="index.html" class="back-button">← Back to Catalogue</a>
+    </div>
+  </main>
+
+  <!-- Mobile Navigation Footer -->
+  <div class="mobile-tabs">
+    <a href="index.html" class="tab-item buy-button">
+      <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M8 4V0H16V4"></path>
+        <path d="M2 4h20v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z"></path>
+        <path d="M6 8h12"></path>
+      </svg>
+      <span class="tab-label">Buy</span>
+    </a>
+    
+    <a href="index.html" class="tab-item catalogue-cta-btn">
+      <svg class="cta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9,22 9,12 15,12 15,22"></polyline>
+      </svg>
+      <span class="cta-label">Home</span>
+    </a>
+    
+    <a href="#" class="tab-item sell-button" onclick="window.scrollTo(0,0);return false;">
+      <svg class="tab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2l9 4.5v9L12 22l-9-6.5v-9L12 2z"></path>
+        <path d="M12 2v20"></path>
+        <path d="M22 8.5l-10 7-10-7"></path>
+      </svg>
+      <span class="tab-label">Top</span>
+    </a>
+  </div>
+
+  <script>
+    // 🎮 SECRET ADMIN PANEL ACCESS - Same as main site
+    let adminKeySequence = [];
+    const adminCode = ['ControlLeft', 'ShiftLeft', 'KeyA', 'KeyD', 'KeyM', 'KeyI', 'KeyN'];
+    let adminSequenceTimeout;
+
+    document.addEventListener('keydown', function(e) {
+        adminKeySequence.push(e.code);
+        clearTimeout(adminSequenceTimeout);
+        adminSequenceTimeout = setTimeout(() => adminKeySequence = [], 2000);
+        
+        if (adminKeySequence.length >= adminCode.length) {
+            const lastKeys = adminKeySequence.slice(-adminCode.length);
+            if (JSON.stringify(lastKeys) === JSON.stringify(adminCode)) {
+                console.log('🎮 Admin access granted from sell page!');
+                window.open('admin.html', '_blank');
+                adminKeySequence = [];
+            }
+        }
+    });
+
+    // URL parameter access
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === 'true') {
+        setTimeout(() => {
+            if (confirm('🎮 Access SBS Admin Control Panel?')) {
+                window.open('admin.html', '_blank');
+            }
+        }, 1000);
+    }
+  </script>
+</body>
+</html>

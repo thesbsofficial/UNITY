@@ -1,0 +1,2054 @@
+<!--
+============================================================================
+SBS WEBSITE - COMPLETE STRUCTURE DOCUMENTATION
+============================================================================
+
+This HTML file controls the entire SBS website structure and functionality.
+Everything is connected to styles.css for unified appearance.
+
+HOW THE UNIFIED ACCORDION SYSTEM WORKS:
+1. All product sections use: class="accordion-section"
+2. All footer sections use: class="footer-section" 
+3. All buttons use: class="accordion-header" or class="footer-section-toggle"
+4. All icons use: class="footer-section-icon"
+5. JavaScript functions make the dropdowns work by referencing these classes
+
+MAIN SECTIONS OF THIS FILE:
+1. HEAD - Meta tags, title, links to CSS
+2. MAIN CONTENT - Product accordion sections (Brand New/Pre-Owned Clothes/Shoes)
+3. FOOTER - Footer accordion sections (Delivery, Quick Links, Connect, etc.)
+4. JAVASCRIPT - Functions that make all the dropdowns work
+
+KEY CONNECTIONS TO STYLES.CSS:
+- .accordion-section → Product sections styling
+- .footer-section → Footer sections styling  
+- .accordion-header → Product button styling
+- .footer-section-toggle → Footer button styling
+- .footer-section-icon → All icon styling
+- All use unified spacing variables from CSS
+
+WHERE THE MAGIC HAPPENS:
+- Lines ~130-880: Product sections (4 accordions)
+- Lines ~1230-1400: Footer sections (6+ accordions) 
+- Lines ~1650-1890: JavaScript functions that control all dropdowns
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  
+  <!-- Primary Meta Tags -->
+  <title>SBS — Pre-Owned Fashion Catalogue (Dublin)</title>
+  <meta name="title" content="SBS — Pre-Owned Fashion Catalogue (Dublin)">
+  <meta name="description" content="Scroll our live stock: brand new & pre-owned clothes and shoes. DM for same-day Dublin delivery.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://swordsbuy.sale/">
+  <meta property="og:title" content="SBS — Pre-Owned Fashion Catalogue">
+  <meta property="og:description" content="Premium pre-owned fashion. Same-day Dublin delivery.">
+  <meta property="og:image" content="images/sbs-social.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SBS — Pre-Owned Fashion Catalogue">
+  <meta name="twitter:description" content="Premium pre-owned fashion. Same-day Dublin delivery.">
+  <meta property="twitter:image" content="images/sbs-social.png">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "SBS",
+    "description": "Premium pre-owned fashion retailer specializing in brand new and second-hand clothes and shoes",
+    "url": "https://swordsbuy.sale",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dublin",
+      "addressCountry": "IE"
+    },
+    "sameAs": [
+      "https://instagram.com/thesbsofficial"
+    ],
+    "priceRange": "€€",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Fashion Catalogue",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "category": "Clothing",
+            "name": "Brand New Clothes"
+          }
+        },
+        {
+          "@type": "Offer", 
+          "itemOffered": {
+            "@type": "Product",
+            "category": "Footwear",
+            "name": "Brand New Shoes"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product", 
+            "category": "Clothing",
+            "name": "Pre-Owned Clothes"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "category": "Footwear", 
+            "name": "Pre-Owned Shoes"
+          }
+        }
+      ]
+    }
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="css/tokens.css" as="style">
+  <link rel="preload" href="css/components.css" as="style">
+  <link rel="preload" href="css/navigation.css" as="style">
+  <link rel="preload" href="js/accordion-nav.js" as="script">
+  <link rel="preload" href="images/logo.png" as="image">
+  
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- 🚀 ADMIN PANEL CSS INJECTION SYSTEM -->
+  <script>
+    // Check for admin-generated CSS on page load
+    function loadAdminCSS() {
+      const adminCSS = localStorage.getItem('SBS_ADMIN_CSS');
+      if (adminCSS) {
+        // Remove old admin styles
+        const oldStyle = document.getElementById('admin-injected-styles');
+        if (oldStyle) oldStyle.remove();
+        
+        // Apply new admin styles
+        const styleElement = document.createElement('style');
+        styleElement.id = 'admin-injected-styles';
+        styleElement.textContent = adminCSS;
+        document.head.appendChild(styleElement);
+        
+        console.log('🎮 Admin CSS applied to index.html');
+      }
+    }
+    
+    // Listen for admin updates
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'SBS_ADMIN_TRIGGER') {
+        loadAdminCSS();
+      }
+    });
+    
+    // Listen for direct admin messages
+    window.addEventListener('message', function(e) {
+      if (e.data.type === 'ADMIN_CSS_UPDATE') {
+        const styleElement = document.createElement('style');
+        styleElement.id = 'admin-injected-styles';
+        styleElement.textContent = e.data.css;
+        document.head.appendChild(styleElement);
+      }
+    });
+    
+    // Load admin CSS when page loads
+    document.addEventListener('DOMContentLoaded', loadAdminCSS);
+  </script>
+
+  <!-- PWA Support -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body class="dark-theme">
+    <header class="sticky-header">
+      <a href="./" class="header-logo" style="margin:0 auto;display:flex;justify-content:center;align-items:center;">
+        <img src="images/logo.png" alt="SBS" width="40" height="40">
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <!-- 
+    ============================================================================
+    MAIN CONTENT AREA - PRODUCT ACCORDION SECTIONS
+    ============================================================================
+    
+    This section contains all 4 product accordions that use the UNIFIED SYSTEM:
+    
+    CSS CONNECTIONS:
+    - <main class="main-content"> → styles.css .main-content
+    - <section class="accordion-container"> → styles.css .accordion-container  
+    - <article class="accordion-section"> → styles.css .unified-section
+    - <button class="accordion-header"> → styles.css .unified-toggle
+    - <h2 class="footer-title"> → styles.css .unified-title
+    - <span class="footer-section-icon"> → styles.css .unified-icon
+    
+    SPACING: Uses var(--spacing-md) for gaps between sections
+    -->
+    <main class="main-content" aria-label="SBS Stock Navigation">
+      <section class="accordion-container">
+        
+        <!-- PRODUCT SECTION 1: Brand New Clothes -->
+        <!-- USES: .accordion-section + .accordion-header + .footer-section-icon -->
+        <article class="accordion-section" data-category="brand-new-clothes">
+          <button class="accordion-header" aria-expanded="false" aria-controls="panel-brand-new-clothes" id="header-brand-new-clothes">
+            <h2 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+              Brand New • Clothes
+              <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+            </h2>
+          </button>
+          <div class="accordion-panel" id="panel-brand-new-clothes" aria-labelledby="header-brand-new-clothes" aria-hidden="true">
+            <div class="accordion-content">
+              <div class="size-grid" role="group" aria-label="Select clothing size">
+                <button class="size-btn preview-btn" data-size="XS" data-preview="smugmug-xs" aria-label="Extra Small - View Gallery">XS</button>
+                <button class="size-btn preview-btn" data-size="S" data-preview="smugmug-s" aria-label="Small - View Gallery">S</button>
+                <button class="size-btn preview-btn" data-size="M" data-preview="smugmug-m" aria-label="Medium - View Gallery">M</button>
+                <button class="size-btn preview-btn" data-size="L" data-preview="smugmug-l" aria-label="Large - View Gallery">L</button>
+                <button class="size-btn preview-btn" data-size="XL" data-preview="smugmug-xl" aria-label="Extra Large - View Gallery">XL</button>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Size XS -->
+              <div class="gallery-preview" id="smugmug-xs" style="display: none;">
+                <div class="preview-header">
+                  <h3>Brand New Clothes • Extra Small (XS) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=XS_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Brand New Clothes Extra Small Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/bn-clothes/xs.html" class="action-btn primary" data-direct-link="true">Browse Size XS Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Size S -->
+              <div class="gallery-preview" id="smugmug-s" style="display: none;">
+                <div class="preview-header">
+                  <h3>Brand New Clothes • Small (S) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=7mt4FH&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Brand New Clothes Small Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/bn-clothes/s.html" class="action-btn primary" data-direct-link="true">Browse Size S Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Size M -->
+              <div class="gallery-preview" id="smugmug-m" style="display: none;">
+                <div class="preview-header">
+                  <h3>Brand New Clothes • Medium (M) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=M_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Brand New Clothes Medium Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/bn-clothes/m.html" class="action-btn primary" data-direct-link="true">Browse Size M Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Size L -->
+              <div class="gallery-preview" id="smugmug-l" style="display: none;">
+                <div class="preview-header">
+                  <h3>Brand New Clothes • Large (L) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=L_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Brand New Clothes Large Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/bn-clothes/l.html" class="action-btn primary" data-direct-link="true">Browse Size L Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Size XL -->
+              <div class="gallery-preview" id="smugmug-xl" style="display: none;">
+                <div class="preview-header">
+                  <h3>Brand New Clothes • Extra Large (XL) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=XL_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Brand New Clothes Extra Large Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/bn-clothes/xl.html" class="action-btn primary" data-direct-link="true">Browse Size XL Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <button class="view-all-btn" data-action="view-all" data-category="brand-new-clothes">
+                View All
+            </button>
+          </div>
+        </div>
+      </div>
+
+        <!-- Block 2: Brand New • Shoes -->
+        <article class="accordion-section" data-category="brand-new-shoes">
+          <button class="accordion-header" aria-expanded="false" aria-controls="panel-brand-new-shoes" id="header-brand-new-shoes">
+            <h2 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+              Brand New • Shoes
+              <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+            </h2>
+          </button>
+        <div class="accordion-panel" id="panel-brand-new-shoes" aria-labelledby="header-brand-new-shoes" aria-hidden="true">
+          <div class="accordion-content">
+            <div class="size-grid">
+              <button class="size-btn preview-btn" 
+                      data-size="UK-6" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-6"
+                      aria-label="UK 6 - View Gallery">
+                UK 6
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-7" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-7"
+                      aria-label="UK 7 - View Gallery">
+                UK 7
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-8" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-8"
+                      aria-label="UK 8 - View Gallery">
+                UK 8
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-9" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-9"
+                      aria-label="UK 9 - View Gallery">
+                UK 9
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-10" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-10"
+                      aria-label="UK 10 - View Gallery">
+                UK 10
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-11" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-11"
+                      aria-label="UK 11 - View Gallery">
+                UK 11
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-12" 
+                      data-category="bn-shoes" 
+                      data-preview="smugmug-bn-shoes-12"
+                      aria-label="UK 12 - View Gallery">
+                UK 12
+              </button>
+              <button class="half-sizes-toggle size-btn" data-action="toggle-half-sizes">
+                + Half Sizes
+              </button>
+              <div class="half-sizes size-grid">
+                <button class="size-btn preview-btn" 
+                        data-size="UK-6-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-6-5"
+                        aria-label="UK 6.5 - View Gallery">
+                  UK 6.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-7-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-7-5"
+                        aria-label="UK 7.5 - View Gallery">
+                  UK 7.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-8-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-8-5"
+                        aria-label="UK 8.5 - View Gallery">
+                  UK 8.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-9-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-9-5"
+                        aria-label="UK 9.5 - View Gallery">
+                  UK 9.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-10-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-10-5"
+                        aria-label="UK 10.5 - View Gallery">
+                  UK 10.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-11-5" 
+                        data-category="bn-shoes" 
+                        data-preview="smugmug-bn-shoes-11-5"
+                        aria-label="UK 11.5 - View Gallery">
+                  UK 11.5
+                </button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 6 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-6" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 6 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_6_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 6 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-6.html" class="action-btn primary" data-direct-link="true">Browse UK 6 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 7 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-7" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 7 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_7_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 7 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-7.html" class="action-btn primary" data-direct-link="true">Browse UK 7 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 8 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-8" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 8 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_8_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 8 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-8.html" class="action-btn primary" data-direct-link="true">Browse UK 8 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 9 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-9" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 9 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_9_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 9 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-9.html" class="action-btn primary" data-direct-link="true">Browse UK 9 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 10 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-10" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 10 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_10_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 10 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-10.html" class="action-btn primary" data-direct-link="true">Browse UK 10 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 11 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-11" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 11 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_11_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 11 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-11.html" class="action-btn primary" data-direct-link="true">Browse UK 11 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 12 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-12" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 12 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_12_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 12 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-12.html" class="action-btn primary" data-direct-link="true">Browse UK 12 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 6.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-6-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 6.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_6_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 6.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-6-5.html" class="action-btn primary" data-direct-link="true">Browse UK 6.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 7.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-7-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 7.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_7_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 7.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-7-5.html" class="action-btn primary" data-direct-link="true">Browse UK 7.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 8.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-8-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 8.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_8_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 8.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-8-5.html" class="action-btn primary" data-direct-link="true">Browse UK 8.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 9.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-9-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 9.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_9_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 9.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-9-5.html" class="action-btn primary" data-direct-link="true">Browse UK 9.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 10.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-10-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 10.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_10_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 10.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-10-5.html" class="action-btn primary" data-direct-link="true">Browse UK 10.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Brand New Shoes UK 11.5 -->
+            <div class="gallery-preview" id="smugmug-bn-shoes-11-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Brand New Shoes • UK Size 11.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=BN_SHOES_11_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Brand New Shoes UK Size 11.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/bn-shoes/uk-11-5.html" class="action-btn primary" data-direct-link="true">Browse UK 11.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <button class="view-all-btn" data-action="view-all" data-category="brand-new-shoes">
+              View All
+            </button>
+          </div>
+        </article>
+
+        <!-- Block 3: Pre-Owned • Clothes -->
+        <article class="accordion-section" data-category="pre-owned-clothes">
+          <button class="accordion-header" aria-expanded="false" aria-controls="panel-pre-owned-clothes" id="header-pre-owned-clothes">
+            <h2 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+              Pre-Owned • Clothes
+              <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+            </h2>
+          </button>
+          <div class="accordion-panel" id="panel-pre-owned-clothes" aria-labelledby="header-pre-owned-clothes" aria-hidden="true">
+            <div class="accordion-content">
+              <div class="size-grid">
+                <button class="size-btn preview-btn" 
+                        data-size="xs" 
+                        data-category="po-clothes" 
+                        data-preview="smugmug-po-xs"
+                        aria-label="XS - View Gallery">
+                  XS
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="s" 
+                        data-category="po-clothes" 
+                        data-preview="smugmug-po-s"
+                        aria-label="S - View Gallery">
+                  S
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="m" 
+                        data-category="po-clothes" 
+                        data-preview="smugmug-po-m"
+                        aria-label="M - View Gallery">
+                  M
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="l" 
+                        data-category="po-clothes" 
+                        data-preview="smugmug-po-l"
+                        aria-label="L - View Gallery">
+                  L
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="xl" 
+                        data-category="po-clothes" 
+                        data-preview="smugmug-po-xl"
+                        aria-label="XL - View Gallery">
+                  XL
+                </button>
+                <a href="catalogue/po-clothes/odd-combos.html" class="odd-combos-btn size-btn" data-direct-link="true">
+                  Mixed Sizes
+                </a>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Pre-Owned XS -->
+              <div class="gallery-preview" id="smugmug-po-xs" style="display: none;">
+                <div class="preview-header">
+                  <h3>Pre-Owned Clothes • Extra Small (XS) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_XS_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Pre-Owned Clothes Extra Small Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/po-clothes/xs.html" class="action-btn primary" data-direct-link="true">Browse Size XS Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Pre-Owned S -->
+              <div class="gallery-preview" id="smugmug-po-s" style="display: none;">
+                <div class="preview-header">
+                  <h3>Pre-Owned Clothes • Small (S) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_S_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Pre-Owned Clothes Small Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/po-clothes/s.html" class="action-btn primary" data-direct-link="true">Browse Size S Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Pre-Owned M -->
+              <div class="gallery-preview" id="smugmug-po-m" style="display: none;">
+                <div class="preview-header">
+                  <h3>Pre-Owned Clothes • Medium (M) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_M_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Pre-Owned Clothes Medium Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/po-clothes/m.html" class="action-btn primary" data-direct-link="true">Browse Size M Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Pre-Owned L -->
+              <div class="gallery-preview" id="smugmug-po-l" style="display: none;">
+                <div class="preview-header">
+                  <h3>Pre-Owned Clothes • Large (L) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_L_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Pre-Owned Clothes Large Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/po-clothes/l.html" class="action-btn primary" data-direct-link="true">Browse Size L Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <!-- SmugMug Gallery Preview for Pre-Owned XL -->
+              <div class="gallery-preview" id="smugmug-po-xl" style="display: none;">
+                <div class="preview-header">
+                  <h3>Pre-Owned Clothes • Extra Large (XL) Gallery</h3>
+                  <button class="close-preview" aria-label="Close gallery preview">✕</button>
+                </div>
+                <div class="iframe-container">
+                  <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_XL_KEY_HERE&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                          width="800" 
+                          height="600" 
+                          frameborder="no" 
+                          scrolling="no"
+                          loading="lazy"
+                          title="Pre-Owned Clothes Extra Large Size Gallery Slideshow">
+                  </iframe>
+                </div>
+                <div class="preview-actions">
+                  <a href="catalogue/po-clothes/xl.html" class="action-btn primary" data-direct-link="true">Browse Size XL Catalogue</a>
+                  <button class="action-btn secondary close-preview">Close Preview</button>
+                </div>
+              </div>
+              
+              <button class="view-all-btn" data-action="view-all" data-category="pre-owned-clothes">
+                View All
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Block 4: Pre-Owned • Shoes -->
+        <article class="accordion-section" data-category="pre-owned-shoes">
+          <button class="accordion-header" aria-expanded="false" aria-controls="panel-pre-owned-shoes" id="header-pre-owned-shoes">
+            <h2 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+              Pre-Owned • Shoes
+              <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+            </h2>
+          </button>
+        <div class="accordion-panel" id="panel-pre-owned-shoes" aria-labelledby="header-pre-owned-shoes" aria-hidden="true">
+          <div class="accordion-content">
+            <div class="size-grid">
+              <button class="size-btn preview-btn" 
+                      data-size="UK-6" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-6"
+                      aria-label="UK 6 - View Gallery">
+                UK 6
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-7" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-7"
+                      aria-label="UK 7 - View Gallery">
+                UK 7
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-8" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-8"
+                      aria-label="UK 8 - View Gallery">
+                UK 8
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-9" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-9"
+                      aria-label="UK 9 - View Gallery">
+                UK 9
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-10" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-10"
+                      aria-label="UK 10 - View Gallery">
+                UK 10
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-11" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-11"
+                      aria-label="UK 11 - View Gallery">
+                UK 11
+              </button>
+              <button class="size-btn preview-btn" 
+                      data-size="UK-12" 
+                      data-category="po-shoes" 
+                      data-preview="smugmug-po-shoes-12"
+                      aria-label="UK 12 - View Gallery">
+                UK 12
+              </button>
+              <button class="half-sizes-toggle size-btn" data-action="toggle-half-sizes">
+                + Half Sizes
+              </button>
+              <div class="half-sizes size-grid">
+                <button class="size-btn preview-btn" 
+                        data-size="UK-6-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-6-5"
+                        aria-label="UK 6.5 - View Gallery">
+                  UK 6.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-7-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-7-5"
+                        aria-label="UK 7.5 - View Gallery">
+                  UK 7.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-8-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-8-5"
+                        aria-label="UK 8.5 - View Gallery">
+                  UK 8.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-9-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-9-5"
+                        aria-label="UK 9.5 - View Gallery">
+                  UK 9.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-10-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-10-5"
+                        aria-label="UK 10.5 - View Gallery">
+                  UK 10.5
+                </button>
+                <button class="size-btn preview-btn" 
+                        data-size="UK-11-5" 
+                        data-category="po-shoes" 
+                        data-preview="smugmug-po-shoes-11-5"
+                        aria-label="UK 11.5 - View Gallery">
+                  UK 11.5
+                </button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 6 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-6" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 6 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_6_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 6 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-6.html" class="action-btn primary" data-direct-link="true">Browse UK 6 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 7 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-7" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 7 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_7_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 7 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-7.html" class="action-btn primary" data-direct-link="true">Browse UK 7 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 8 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-8" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 8 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_8_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 8 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-8.html" class="action-btn primary" data-direct-link="true">Browse UK 8 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 9 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-9" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 9 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_9_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 9 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-9.html" class="action-btn primary" data-direct-link="true">Browse UK 9 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 10 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-10" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 10 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_10_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 10 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-10.html" class="action-btn primary" data-direct-link="true">Browse UK 10 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 11 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-11" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 11 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_11_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 11 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-11.html" class="action-btn primary" data-direct-link="true">Browse UK 11 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 12 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-12" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 12 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_12_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 12 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-12.html" class="action-btn primary" data-direct-link="true">Browse UK 12 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 6.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-6-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 6.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_6_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 6.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-6-5.html" class="action-btn primary" data-direct-link="true">Browse UK 6.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 7.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-7-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 7.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_7_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 7.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-7-5.html" class="action-btn primary" data-direct-link="true">Browse UK 7.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 8.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-8-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 8.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_8_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 8.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-8-5.html" class="action-btn primary" data-direct-link="true">Browse UK 8.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 9.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-9-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 9.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_9_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 9.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-9-5.html" class="action-btn primary" data-direct-link="true">Browse UK 9.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 10.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-10-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 10.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_10_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 10.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-10-5.html" class="action-btn primary" data-direct-link="true">Browse UK 10.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <!-- SmugMug Gallery Preview for Pre-Owned Shoes UK 11.5 -->
+            <div class="gallery-preview" id="smugmug-po-shoes-11-5" style="display: none;">
+              <div class="preview-header">
+                <h3>Pre-Owned Shoes • UK Size 11.5 Gallery</h3>
+                <button class="close-preview" aria-label="Close gallery preview">✕</button>
+              </div>
+              <div class="iframe-container">
+                <iframe src="https://fredbademosi.smugmug.com/frame/slideshow?key=PO_SHOES_11_5_KEY&speed=10&transition=none&autoStart=1&captions=0&navigation=1&playButton=1&randomize=0" 
+                        width="800" 
+                        height="600" 
+                        frameborder="no" 
+                        scrolling="no"
+                        loading="lazy"
+                        title="Pre-Owned Shoes UK Size 11.5 Gallery Slideshow">
+                </iframe>
+              </div>
+              <div class="preview-actions">
+                <a href="catalogue/po-shoes/uk-11-5.html" class="action-btn primary" data-direct-link="true">Browse UK 11.5 Catalogue</a>
+                <button class="action-btn secondary close-preview">Close Preview</button>
+              </div>
+            </div>
+            
+            <button class="view-all-btn" data-action="view-all" data-category="pre-owned-shoes">
+              View All
+            </button>
+          </div>
+        </article>
+      </section>
+      <!-- (Removed inline unified catalogue CTA – keeping only floating mobile HOME button) -->
+    </main>
+
+    <!-- 
+    ============================================================================
+    FOOTER AREA - FOOTER ACCORDION SECTIONS  
+    ============================================================================
+    
+    This section contains all footer accordions that use the UNIFIED SYSTEM:
+    
+    CSS CONNECTIONS:
+    - <footer class="main-footer"> → styles.css .main-footer
+    - <section class="footer-section"> → styles.css .unified-section  
+    - <button class="footer-section-toggle"> → styles.css .unified-toggle
+    - <h3 class="footer-title"> → styles.css .unified-title
+    - <span class="footer-section-icon"> → styles.css .unified-icon
+    
+    SPECIAL FEATURE: 2-Stage Dropdown for Delivery & Collection
+    - Stage 1: Click "Delivery & Collection" to see 3 options
+    - Stage 2: Click individual delivery methods for details
+    
+    SPACING: Uses var(--spacing-md) for gaps between sections
+    -->
+    <footer class="main-footer">
+      <!-- Delivery & Collection Section -->
+      <section class="footer-section delivery-section">
+        <button class="footer-section-toggle" onclick="toggleFooterSection('delivery')" aria-expanded="false" aria-controls="delivery-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            Delivery & Collection
+            <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        
+        <div class="footer-content" id="delivery-content" style="display: none;" aria-hidden="true">
+          <div class="delivery-option">
+            <button class="footer-section-toggle" onclick="toggleFooterSection('same-day')" aria-expanded="false" aria-controls="same-day-content">
+              <h4 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+                🚚 Same-Day Dublin Delivery
+                <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+              </h4>
+            </button>
+            <div class="footer-content" id="same-day-content" style="display: none;" aria-hidden="true">
+              <p class="delivery-text">Order by 6PM → arrives before midnight</p>
+              <div class="delivery-rates">
+                <div class="rate-item">North Dublin: €15</div>
+                <div class="rate-item">South Dublin: €20</div>
+                <div class="rate-item">Outside Dublin: from €25+</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-option">
+            <button class="footer-section-toggle" onclick="toggleFooterSection('shipping')" aria-expanded="false" aria-controls="shipping-content">
+              <h4 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+                📦 Nationwide Shipping (An Post, tracked)
+                <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+              </h4>
+            </button>
+            <div class="footer-content" id="shipping-content" style="display: none;" aria-hidden="true">
+              <p class="delivery-text">€10 flat rate</p>
+              <p class="delivery-text">Standard ETA: 1–3 working days (per An Post guidelines)</p>
+              <p class="delivery-text delivery-disclaimer">In rare cases, can take up to 30 days for lost/delayed packages</p>
+            </div>
+          </div>
+
+          <div class="delivery-option">
+            <button class="footer-section-toggle" onclick="toggleFooterSection('collection')" aria-expanded="false" aria-controls="collection-content">
+              <h4 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+                🏪 Free Collection
+                <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+              </h4>
+            </button>
+            <div class="footer-content" id="collection-content" style="display: none;" aria-hidden="true">
+              <p class="delivery-text">Location: Swords, Boroimhe</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Links Section -->
+      <section class="footer-section links-section">
+        <button class="footer-section-toggle" onclick="toggleFooterSection('quick-links')" aria-expanded="false" aria-controls="quick-links-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            Quick Links
+            <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        <div class="footer-links" id="quick-links-content" style="display:none;" aria-hidden="true">
+          <a href="catalogue.html" class="footer-link">Shop All</a>
+          <a href="pages/sell.html" class="footer-link">Sell to SBS</a>
+          <a href="pages/how-to-buy.html" class="footer-link">How to Buy</a>
+          <a href="pages/delivery-collection.html" class="footer-link">Delivery & Collection</a>
+          <a href="pages/contact.html" class="footer-link">Contact</a>
+          <a href="pages/about.html" class="footer-link">About</a>
+        </div>
+      </section>
+
+      <!-- Contact & Social Section -->
+      <section class="footer-section contact-section">
+        <button class="footer-section-toggle" onclick="toggleFooterSection('connect')" aria-expanded="false" aria-controls="connect-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            Connect
+            <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        <div id="connect-content" style="display:none;" aria-hidden="true">
+          <div class="contact-info">
+            <p class="contact-item">📱 DM us for instant quotes</p>
+            <p class="contact-item">📍 Swords, Dublin</p>
+            <p class="contact-item">🚚 Same-day delivery available</p>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link instagram" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link whatsapp" aria-label="WhatsApp">💬</a>
+            <a href="#" class="social-link snapchat" aria-label="Snapchat">👻</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust & Security Section -->
+      <section class="footer-section trust-section">
+        <button class="footer-section-toggle" onclick="toggleFooterSection('trust')" aria-expanded="false" aria-controls="trust-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            Trust & Security
+            <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        <div class="trust-badges" id="trust-content" style="display:none;" aria-hidden="true">
+          <div class="trust-item">
+            <span class="trust-icon">✅</span>
+            <span class="trust-text">Verified Authentic</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">🔒</span>
+            <span class="trust-text">Secure Payments</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">⚡</span>
+            <span class="trust-text">Lightning Fast</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">💯</span>
+            <span class="trust-text">100% Genuine</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About SBS Section -->
+      <section class="footer-section about-section">
+        <button class="footer-section-toggle" onclick="toggleFooterSection('about')" aria-expanded="false" aria-controls="about-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            About SBS
+            <span class="footer-section-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        
+        <div id="about-content" style="display:none;" aria-hidden="true">
+          <div class="about-intro">
+            <p class="about-text">SBS is Dublin's plug for brand new & pre-owned fashion. What started as a simple hustle to keep fresh clothes has grown into a trusted catalogue, serving thousands with same-day Dublin delivery, nationwide shipping, and a reputation for authenticity and speed.</p>
+          </div>
+
+          <div class="about-expandable">
+            <button class="about-header" aria-expanded="false" aria-controls="full-story-content">
+              <h4 class="about-subtitle">The Full Story</h4>
+              <span class="about-icon">▼</span>
+            </button>
+            <div class="about-content" id="full-story-content" aria-hidden="true">
+            <p class="about-text">SBS didn't start as a business — it started as survival and hustle. When I was 14 or 15, I realised something simple but powerful: if I bought a jacket or pair of trainers, wore them for a bit, and then sold them, I could put that money towards the next thing. It meant I could always keep my wardrobe fresh without being out of pocket.</p>
+            
+            <p class="about-text">That small trick turned into a habit, and then into an opportunity. I figured out that you could actually make money doing this — and more than that, you could connect with people. Every sale wasn't just about clothes; it was about trust.</p>
+            
+            <p class="about-text">The name SBS comes from a local Facebook marketplace called The Swords Buy and Sale. That's where it all started. I posted my pieces there, met up with people all over Dublin, and showed up no matter the weather — rain, sleet, snow, Christmas Day, or even on my own birthday. If a boss needed something, I made sure they got it. That consistency is what built the foundation of SBS.</p>
+            
+            <p class="about-text">From bus rides with bags full of clothes, to late-night meetups after school, to building relationships one sale at a time, SBS slowly grew from a side-hustle into something real. By 17, I wasn't just flipping for myself — I was serving a community. People started to rely on me for their fashion, their sneakers, even their tech.</p>
+            
+            <p class="about-text">Now at 23, SBS has grown from those solo bus rides into a 3-person team. What started with me moving a few pieces after school has become a trusted name with a catalogue that bosses across Dublin and beyond rely on.</p>
+            
+            <p class="about-text">Over the years, SBS has grown into a name that stands for authenticity, speed, and service. Every item is checked, every deal is straightforward, and every delivery is made with the same energy I had when I started — giving it my all for the people who support me.</p>
+            
+            <p class="about-text">But SBS is more than just buying and selling. It's a Dublin story. It's about building trust from the ground up, proving that you don't need big investors or fancy shops to create something that matters. You need consistency, honesty, and respect for the people you serve.</p>
+            
+            <p class="about-text">Today, SBS is still independent, still rooted in Dublin, and still run with that same hustle from day one. The catalogue is bigger, the audience wider, and the team stronger — but the spirit hasn't changed.</p>
+            
+            <p class="about-text">And none of it would be possible without you. Every boss who bought, sold, or even just shared the page helped this grow. From one teenager hustling on Facebook Marketplace to a proper team serving thousands, it's all thanks to the trust and support you've shown along the way.</p>
+          </div>
+        </div>
+
+        <div class="about-outro">
+          <p class="about-text outro-text">None of this would be possible without you — every boss who buys, sells, or even just supports has helped make SBS what it is today. Thank you for being part of the journey.</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="footer-section faq-section">
+        <button class="faq-main-toggle" onclick="toggleFAQSection()" aria-expanded="false" aria-controls="faq-main-content">
+          <h3 class="footer-title" style="margin:0;display:flex;justify-content:space-between;align-items:center;">
+            Frequently Asked Questions
+            <span class="faq-main-icon" style="font-size:1.2rem;font-weight:bold;">+</span>
+          </h3>
+        </button>
+        
+        <div class="faq-container" id="faq-main-content" style="display:none;" aria-hidden="true">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-1">
+              <span class="faq-text">What is SBS?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-1" aria-hidden="true">
+              <p>SBS is Dublin's plug for brand new & pre-owned fashion, plus tech. Built on trust, speed, and community since 2016.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-2">
+              <span class="faq-text">Where are you based?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-2" aria-hidden="true">
+              <p>Swords, Dublin (Boroimhe).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-3">
+              <span class="faq-text">How do I buy from SBS?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-3" aria-hidden="true">
+              <p>Browse → Screenshot → DM us → Confirm → Done.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-4">
+              <span class="faq-text">What payment methods do you accept?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-4" aria-hidden="true">
+              <p>Cash (local only), Revolut, bank transfer, cryptocurrency. No PayPal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-5">
+              <span class="faq-text">Do you deliver the same day?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-5" aria-hidden="true">
+              <p>Yes — Dublin orders placed before cut-off are delivered that night.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-6">
+              <span class="faq-text">Do you offer free collection?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-6" aria-hidden="true">
+              <p>Yes — from Swords, Boroimhe.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-7">
+              <span class="faq-text">Do you ship nationwide?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-7" aria-hidden="true">
+              <p>Yes — via An Post tracked service. Tracking provided for all shipments.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-8">
+              <span class="faq-text">What happens if my package is delayed?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-8" aria-hidden="true">
+              <p>If An Post delays, tracking will update. In rare cases of lost packages, refunds are issued only once the case is fully settled with An Post (can take up to 30 working days). 👉 <a href="https://www.anpost.com/Help-Support" target="_blank" rel="noopener noreferrer" class="faq-link">Contact An Post</a>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-9">
+              <span class="faq-text">What if I want a refund?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-9" aria-hidden="true">
+              <ul class="faq-list">
+                <li><strong>If SBS is at fault</strong> → instant refund.</li>
+                <li><strong>If An Post is responsible</strong> → refund issued once the case is fully settled (up to 30 working days).</li>
+                <li><strong>If the package is returned to us with tracking</strong> → refund is issued immediately.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-10">
+              <span class="faq-text">Are all items authentic?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-10" aria-hidden="true">
+              <p>Yes — 100% authentic only. No fakes, no illegal items.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-11">
+              <span class="faq-text">Do you buy items too?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-11" aria-hidden="true">
+              <p>Yes — we buy streetwear, sneakers, tech, and more. DM for a same-day offer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-12">
+              <span class="faq-text">What brands do you buy?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-12" aria-hidden="true">
+              <p>The North Face, Monterrain, Yelir, Montirex, Berghaus, Nike Tech, Hugo Boss, and other premium labels.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-13">
+              <span class="faq-text">Do you buy jewellery or watches?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-13" aria-hidden="true">
+              <p>Yes — but high-value items (like Rolex/jewellery) are only purchased at a jeweller's or agreed store with authentication. No "cash at the door."</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-14">
+              <span class="faq-text">Are sales final?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-14" aria-hidden="true">
+              <p>Yes — once complete, all sales are final unless there's a mistake on our side.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-15">
+              <span class="faq-text">Can prices change after a deal?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-15" aria-hidden="true">
+              <p>Yes — if the item isn't as described (wrong condition, fake, missing parts).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-16">
+              <span class="faq-text">Do you take crypto?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-16" aria-hidden="true">
+              <p>Yes — both as payment and payout.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-17">
+              <span class="faq-text">How fast do you reply?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-17" aria-hidden="true">
+              <p>Usually within 30 minutes on Instagram during the day.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-18">
+              <span class="faq-text">Do you take bulk sales?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-18" aria-hidden="true">
+              <p>Yes — DM details and we'll make an offer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-19">
+              <span class="faq-text">Do you offer discounts?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-19" aria-hidden="true">
+              <p>Sometimes for bundles or repeat bosses. Always worth asking.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-20">
+              <span class="faq-text">What if I have another question?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" id="faq-20" aria-hidden="true">
+              <p>Just DM us on Instagram <a href="https://instagram.com/thesbsofficial" target="_blank" rel="noopener noreferrer" class="faq-link">@thesbsofficial</a>, Snapchat <a href="https://www.snapchat.com/@thesbs2.0?invite_id=UuaV3tmv&locale=en_IE&share_id=Pu6z_I9dQw62zoyZSOlMDg&sid=6bfda1cf1d754cc88499d0b2e3dafc4b" target="_blank" rel="noopener noreferrer" class="faq-link">@thesbs2.0</a>, or Linktree <a href="https://linktr.ee/thesbsofficial" target="_blank" rel="noopener noreferrer" class="faq-link">linktr.ee/thesbsofficial</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Copyright Section -->
+      <section class="footer-bottom">
+        <p class="copyright">© 2025 SBS - Dublin's King of Pre-Owned Fashion. All rights reserved.</p>
+        <p class="tagline">Built for the culture, by the culture 🔥</p>
+      </section>
+    </footer>
+
+    <!-- Modern Mobile Navigation -->
+    <nav class="mobile-tabs" aria-label="Mobile Navigation">
+      <!-- BUY Button -->
+      <a href="catalogue.html" class="tab-item buy-button" aria-label="Buy items">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 4V0H16V4"></path>
+          <path d="M2 4h20v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z"></path>
+          <path d="M6 8h12"></path>
+        </svg>
+        <span class="tab-label">BUY</span>
+      </a>
+      
+      <!-- CONTACT Button -->
+      <a href="https://instagram.com/thesbsofficial" class="tab-item catalogue-cta-btn" aria-label="Contact" target="_blank" rel="noopener">
+        <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span class="cta-label">CONTACT</span>
+      </a>
+      
+      <!-- SELL Button -->
+      <a href="sell.html" class="tab-item sell-button" aria-label="Sell items">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+        </svg>
+        <span class="tab-label">SELL</span>
+      </a>
+    </nav>
+
+    <script>
+    // Quick Links Dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      const quickLinksToggle = document.getElementById('quickLinksToggle');
+      const quickLinksContent = document.getElementById('quickLinksContent');
+      
+      if (quickLinksToggle && quickLinksContent) {
+        quickLinksToggle.addEventListener('click', function() {
+          const isActive = quickLinksContent.classList.contains('active');
+          
+          if (isActive) {
+            quickLinksContent.classList.remove('active');
+            quickLinksToggle.classList.remove('active');
+          } else {
+            quickLinksContent.classList.add('active');
+            quickLinksToggle.classList.add('active');
+          }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+          if (!quickLinksToggle.contains(event.target) && !quickLinksContent.contains(event.target)) {
+            quickLinksContent.classList.remove('active');
+            quickLinksToggle.classList.remove('active');
+          }
+        });
+      }
+
+      // Accordion Functionality
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const panel = document.getElementById(this.getAttribute('aria-controls'));
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          const icon = this.querySelector('.footer-section-icon');
+          
+          // Close all other accordions
+          accordionHeaders.forEach(otherHeader => {
+            if (otherHeader !== this) {
+              otherHeader.setAttribute('aria-expanded', 'false');
+              const otherPanel = document.getElementById(otherHeader.getAttribute('aria-controls'));
+              const otherIcon = otherHeader.querySelector('.footer-section-icon');
+              if (otherPanel) {
+                otherPanel.setAttribute('aria-hidden', 'true');
+              }
+              if (otherIcon) {
+                otherIcon.textContent = '+';
+              }
+            }
+          });
+          
+          // Toggle current accordion
+          if (isExpanded) {
+            this.setAttribute('aria-expanded', 'false');
+            panel.setAttribute('aria-hidden', 'true');
+            if (icon) icon.textContent = '+';
+          } else {
+            this.setAttribute('aria-expanded', 'true');
+            panel.setAttribute('aria-hidden', 'false');
+            if (icon) icon.textContent = '-';
+          }
+        });
+      });
+
+      // Size Button Gallery Preview Functionality
+      const sizeButtons = document.querySelectorAll('.size-btn');
+      const galleryPreviews = document.querySelectorAll('.gallery-preview');
+      const closeButtons = document.querySelectorAll('.close-preview');
+      
+      sizeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const previewId = this.getAttribute('data-preview');
+          const preview = document.getElementById(previewId);
+          
+          // Hide all previews
+          galleryPreviews.forEach(p => p.style.display = 'none');
+          
+          // Show selected preview
+          if (preview) {
+            preview.style.display = 'block';
+          }
+        });
+      });
+      
+      closeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const preview = this.closest('.gallery-preview');
+          if (preview) {
+            preview.style.display = 'none';
+          }
+        });
+      });
+
+      // Half Sizes Toggle Functionality
+      const halfSizesToggle = document.querySelectorAll('.half-sizes-toggle');
+      
+      halfSizesToggle.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const halfSizesGrid = this.parentElement.querySelector('.half-sizes');
+          
+          if (halfSizesGrid) {
+            const isVisible = halfSizesGrid.classList.contains('show');
+            
+            if (isVisible) {
+              halfSizesGrid.classList.remove('show');
+              this.textContent = '+ Half Sizes';
+            } else {
+              halfSizesGrid.classList.add('show');
+              this.textContent = '- Half Sizes';
+            }
+          }
+        });
+      });
+    });
+
+    // About SBS Accordion Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const aboutHeaders = document.querySelectorAll('.about-header');
+      
+      aboutHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const contentId = this.getAttribute('aria-controls');
+          const content = document.getElementById(contentId);
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          
+          if (isExpanded) {
+            this.setAttribute('aria-expanded', 'false');
+            content.setAttribute('aria-hidden', 'true');
+          } else {
+            this.setAttribute('aria-expanded', 'true');
+            content.setAttribute('aria-hidden', 'false');
+          }
+        });
+      });
+    });
+
+    // FAQ Accordion Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+          const answerId = this.getAttribute('aria-controls');
+          const answer = document.getElementById(answerId);
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          
+          // Close all other FAQ items (optional: only one open at a time)
+          faqQuestions.forEach(otherQuestion => {
+            if (otherQuestion !== this) {
+              otherQuestion.setAttribute('aria-expanded', 'false');
+              const otherAnswer = document.getElementById(otherQuestion.getAttribute('aria-controls'));
+              if (otherAnswer) {
+                otherAnswer.setAttribute('aria-hidden', 'true');
+              }
+            }
+          });
+          
+          // Toggle current FAQ item
+          if (isExpanded) {
+            this.setAttribute('aria-expanded', 'false');
+            answer.setAttribute('aria-hidden', 'true');
+          } else {
+            this.setAttribute('aria-expanded', 'true');
+            answer.setAttribute('aria-hidden', 'false');
+          }
+        });
+      });
+    });
+
+    // FAQ Main Section Toggle
+    function toggleFAQSection() {
+      const faqContent = document.getElementById('faq-main-content');
+      const faqToggle = document.querySelector('.faq-main-toggle');
+      const faqIcon = document.querySelector('.faq-main-icon');
+      
+      const isHidden = faqContent.style.display === 'none';
+      
+      if (isHidden) {
+        faqContent.style.display = 'block';
+        faqContent.setAttribute('aria-hidden', 'false');
+        faqToggle.setAttribute('aria-expanded', 'true');
+        faqIcon.textContent = '−';
+      } else {
+        faqContent.style.display = 'none';
+        faqContent.setAttribute('aria-hidden', 'true');
+        faqToggle.setAttribute('aria-expanded', 'false');
+        faqIcon.textContent = '+';
+      }
+    }
+
+    // Footer Section Toggle
+    function toggleFooterSection(sectionId) {
+      const contentMap = {
+        'quick-links': 'quick-links-content',
+        'connect': 'connect-content',
+        'trust': 'trust-content',
+        'about': 'about-content',
+        'delivery': 'delivery-content',
+        'same-day': 'same-day-content',
+        'shipping': 'shipping-content',
+        'collection': 'collection-content'
+      };
+      
+      const contentId = contentMap[sectionId] || sectionId + '-content';
+      const content = document.getElementById(contentId);
+      const toggle = document.querySelector(`[onclick="toggleFooterSection('${sectionId}')"]`);
+      const icon = toggle.querySelector('.footer-section-icon');
+      
+      const isHidden = content.style.display === 'none';
+      
+      if (isHidden) {
+        content.style.display = 'block';
+        content.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+        icon.textContent = '−';
+      } else {
+        content.style.display = 'none';
+        content.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        icon.textContent = '+';
+      }
+    }
+
+    // 🎮 SECRET ADMIN PANEL ACCESS - Hidden from customers, only for site management
+    // Press: Ctrl + Shift + A + D + M + I + N to access
+    let adminKeySequence = [];
+    const adminCode = ['ControlLeft', 'ShiftLeft', 'KeyA', 'KeyD', 'KeyM', 'KeyI', 'KeyN'];
+    let adminSequenceTimeout;
+
+    document.addEventListener('keydown', function(e) {
+        // Add the pressed key to sequence
+        adminKeySequence.push(e.code);
+        
+        // Clear timeout and set new one
+        clearTimeout(adminSequenceTimeout);
+        adminSequenceTimeout = setTimeout(() => {
+            adminKeySequence = [];
+        }, 2000); // Reset after 2 seconds
+        
+        // Check if sequence matches admin code
+        if (adminKeySequence.length >= adminCode.length) {
+            const lastKeys = adminKeySequence.slice(-adminCode.length);
+            if (JSON.stringify(lastKeys) === JSON.stringify(adminCode)) {
+                // Admin access granted!
+                console.log('🎮 Admin access granted!');
+                window.open('admin.html', '_blank');
+                adminKeySequence = []; // Reset sequence
+            }
+        }
+    });
+
+    // Alternative: URL parameter access (?admin=true)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === 'true') {
+        setTimeout(() => {
+            if (confirm('🎮 Access SBS Admin Control Panel?')) {
+                window.open('admin.html', '_blank');
+            }
+        }, 1000);
+    }
+
+    // Triple-click on logo access
+    let logoClicks = 0;
+    document.addEventListener('click', function(e) {
+        if (e.target.alt === 'SBS Logo' || e.target.textContent?.includes('SBS')) {
+            logoClicks++;
+            if (logoClicks === 3) {
+                setTimeout(() => {
+                    if (confirm('🎮 Open Admin Panel?')) {
+                        window.open('admin.html', '_blank');
+                    }
+                    logoClicks = 0;
+                }, 100);
+            }
+            setTimeout(() => logoClicks = 0, 2000);
+        }
+    });
+    </script>
+</body>
+</html>
